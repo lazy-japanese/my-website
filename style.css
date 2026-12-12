@@ -22,7 +22,7 @@ button{padding:clamp(8px,1.6vh,14px) 28px;margin-top:6px} details{margin:10px au
 @media(max-width:759px){main{padding:8px 16px 24px} .card{gap:4px} .pic{max-height:36dvh;object-fit:contain} .big{font-size:clamp(44px,9dvh,84px)} .mid{font-size:clamp(22px,4dvh,30px)} p{margin:3px 0} button{padding:8px 24px;margin-top:6px} header{font-size:17px}}
 
 @media(max-width:759px) and (min-height:480px){
-body[data-n]{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+body[data-n]{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden}
 body[data-n] main{flex:1;min-height:0;width:100%;box-sizing:border-box;padding:6px 16px 0;display:grid;column-gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto}
 body[data-n] footer{padding:0 16px 4px;font-size:10px}
 [data-n] nav.top,[data-n] header,[data-n] .card,[data-n] .pager{grid-column:1/-1}
