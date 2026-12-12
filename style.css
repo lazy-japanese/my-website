@@ -20,3 +20,12 @@ body{font-size:clamp(15px,2.2vh,20px)} main{max-width:1100px;padding-top:6px} he
 .big{font-size:clamp(52px,11vh,110px)} .mid{font-size:clamp(22px,4.2vh,38px)}
 button{padding:clamp(8px,1.6vh,14px) 28px;margin-top:6px} details{margin:10px auto;padding-top:8px} .pager{padding:6px 0 8px} footer{padding:6px 16px 10px}}
 @media(max-width:759px){main{padding:8px 16px 24px} .card{gap:4px} .pic{max-height:36dvh;object-fit:contain} .big{font-size:clamp(44px,9dvh,84px)} .mid{font-size:clamp(22px,4dvh,30px)} p{margin:3px 0} button{padding:8px 24px;margin-top:6px} header{font-size:17px}}
+
+@media(max-width:759px) and (min-height:480px){
+main{padding-top:6px} nav.top{font-size:14px;line-height:20px} header{line-height:1.3} header small{font-size:14px}
+.card{display:flex;flex-direction:column;justify-content:center;gap:4px;height:calc(100vh - 126px);height:calc(100dvh - 126px)}
+.word,.sent{flex:none} .pic{flex:1 1 0;min-height:60px;width:100%;max-height:42dvh;object-fit:contain}
+.big{font-size:clamp(40px,8dvh,72px);line-height:1.15} .mid{font-size:clamp(20px,3.4dvh,26px);line-height:1.4} p{margin:2px 0;line-height:1.4}
+button{padding:6px 22px;margin-top:4px}
+.pager{padding:4px 0 6px} details{margin-top:8px}
+}
