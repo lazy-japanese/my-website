@@ -33,3 +33,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (document.body.dataset.home && started()) location.replace(link("lesson_" + pad(todayNo()) + ".html"));
 });
+
+function previewOn() { try { return sessionStorage.getItem("preview") === "1"; } catch (e) { return false; } }
+function isoToday() {
+  const q = urlDate(); if (q) return q;
+  if (previewOn() && CFG.lessons.length) {
+    const s = CFG.start.split("-").map(Number), last = CFG.lessons[CFG.lessons.length - 1].n;
+    return new Date(Date.UTC(s[0], s[1] - 1, s[2] + last - 1)).toISOString().slice(0, 10);
+  }
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const img = document.body.dataset.home && document.querySelector("img");
+  if (!img) return;
+  let taps = 0, last = 0;
+  img.addEventListener("click", () => {
+    const now = Date.now();
+    taps = now - last < 1000 ? taps + 1 : 1; last = now;
+    if (taps === 5) { try { sessionStorage.setItem("preview", "1"); } catch (e) {} location.reload(); }
+  });
+});
