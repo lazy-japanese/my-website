@@ -40,3 +40,5 @@ body[data-n] footer{padding:0 16px 4px;font-size:10px}
 [data-n] details[open] summary::after{content:"✕ закрыть";float:right;font-weight:400}
 [data-n] .pager{grid-row:5;position:static;width:100%;margin:0;padding:2px 0} [data-n] .pager a{padding:6px 4px}
 }
+
+@media(pointer:coarse){body[data-n]{touch-action:pan-y pinch-zoom} [data-n] .pager{display:none}}

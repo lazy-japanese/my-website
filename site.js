@@ -54,3 +54,21 @@ document.addEventListener("DOMContentLoaded", () => {
     if (taps === 5) { try { sessionStorage.setItem("preview", "1"); } catch (e) {} location.reload(); }
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (!+document.body.dataset.n) return;
+  let x = null, y = 0;
+  addEventListener("touchstart", e => {
+    x = e.touches.length === 1 && !document.querySelector("details[open]") ? e.touches[0].clientX : null;
+    y = e.touches[0].clientY;
+  }, {passive: true});
+  addEventListener("touchmove", e => { if (e.touches.length > 1) x = null; }, {passive: true});
+  addEventListener("touchend", e => {
+    if (x === null) return;
+    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+    x = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+    const a = document.getElementById(dx > 0 ? "prev" : "next");
+    if (a && !a.hidden) location.href = a.href;
+  });
+});
