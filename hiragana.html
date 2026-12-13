@@ -19,6 +19,6 @@ body.hira{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-directi
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
   const v = document.getElementById("v");
-  v.poster = b.dataset.poster; v.src = b.dataset.src; v.play();
+  v.poster = b.dataset.poster; v.src = b.dataset.src + "#t=3.31"; v.play();   // без вступления
 });
 </script></body></html>
