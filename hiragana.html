@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Японский для ленивых — хирагана</title>
+<link rel="stylesheet" href="style.css"><style>
+body.hira{position:fixed;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column}
+.hira main{flex:1;min-height:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column;padding:8px 16px}
+.hira .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px auto;width:100%;max-width:420px}
+.hira .tabs button{margin:0;padding:4px 0;border-width:1px;border-radius:14px;font-size:22px;line-height:1.2}
+.hira .tabs small{display:block;font-size:12px}
+.hira .tabs button.on{background:#ffe878;border-color:#1b1b1b}
+.hira video{flex:1;min-height:0;width:100%;object-fit:contain;background:#fff}
+.hira footer{padding:2px 16px 6px}
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fdfdfd"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></head><body class="hira"><main>
+<nav class="top"><a data-l="index.html" href="index.html">Главная</a><a data-l="archive.html" href="archive.html">Архив</a></nav>
+<header>Японский для ленивых<small>Хирагана: подготовка к урокам</small></header>
+<div class="tabs"><button class="on" data-src="media/hiragana/hiragana_001_a.mp4" data-poster="media/hiragana/hiragana_001_a.jpg"><span lang="ja">あ</span><small>a</small></button><button data-src="media/hiragana/hiragana_002_i.mp4" data-poster="media/hiragana/hiragana_002_i.jpg"><span lang="ja">い</span><small>i</small></button><button data-src="media/hiragana/hiragana_003_u.mp4" data-poster="media/hiragana/hiragana_003_u.jpg"><span lang="ja">う</span><small>u</small></button><button data-src="media/hiragana/hiragana_004_e.mp4" data-poster="media/hiragana/hiragana_004_e.jpg"><span lang="ja">え</span><small>e</small></button><button data-src="media/hiragana/hiragana_005_o.mp4" data-poster="media/hiragana/hiragana_005_o.jpg"><span lang="ja">お</span><small>o</small></button></div>
+<video id="v" controls playsinline preload="metadata" src="media/hiragana/hiragana_001_a.mp4" poster="media/hiragana/hiragana_001_a.jpg"></video>
+</main><footer>Voice generated with ElevenLabs</footer><script src="site.js"></script>
+<script>
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  const v = document.getElementById("v");
+  v.poster = b.dataset.poster; v.src = b.dataset.src; v.play();
+});
+</script></body></html>
